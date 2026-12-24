@@ -1,0 +1,639 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kilndeep</title>
+<meta name="description" content="逐词锻造你的技能，再带着它们走出 Kilndeep，踏上长路。一款回合制 Roguelite，它记得每一个被它夺走的名字。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Kilndeep">
+<meta property="og:description" content="逐词锻造你的技能，再带着它们走出 Kilndeep，踏上长路。一款回合制 Roguelite，它记得每一个被它夺走的名字。">
+<meta property="og:url" content="https://otterpawpress.github.io/kilndeep/zh/">
+<link rel="alternate" hreflang="en" href="https://otterpawpress.github.io/kilndeep/">
+<link rel="alternate" hreflang="zh-Hans" href="https://otterpawpress.github.io/kilndeep/zh/">
+<meta property="og:image" content="https://otterpawpress.github.io/kilndeep/assets/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0a1116">
+<link rel="icon" type="image/png" href="../assets/icon.png">
+<link rel="preload" href="../assets/fonts/KilndeepDisplay-Bold.woff" as="font" type="font/woff" crossorigin>
+<script>
+// "js" turns on the carousel's layout; "motion" turns on everything that moves, and is left off for a visitor
+// who asked their system for reduced motion. Without either class the page is plain and complete.
+// For checking either version by hand: add ?motion=on or ?motion=off to the address.
+document.documentElement.classList.add('js');
+(function () {
+  var asked = new URLSearchParams(location.search).get('motion');
+  var calm = asked ? asked === 'off' : matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!calm) document.documentElement.classList.add('motion');
+})();
+</script>
+<style>
+@font-face{font-family:"Kilndeep Display";src:url("../assets/fonts/KilndeepDisplay-Bold.woff") format("woff");font-weight:700;font-display:swap}
+@font-face{font-family:"IBM Plex Sans";src:url("../assets/fonts/IBMPlexSans-Regular.woff") format("woff");font-weight:400;font-display:swap}
+@font-face{font-family:"IBM Plex Sans";src:url("../assets/fonts/IBMPlexSans-SemiBold.woff") format("woff");font-weight:600;font-display:swap}
+:root{
+  --bg:#0a1116;--bg-raised:#101a21;--rule:#22313a;
+  --ink:#e6dcc6;--soft:#a3adab;--stone:#7f8f96;--pale:#f3efe6;
+  --gold:#f0b24a;--gold-deep:#c98a26;--hot:#ffd68a;--on-gold:#1a1206;
+  --wrap:70rem;--gutter:clamp(1rem,4vw,2.5rem);
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+.motion{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.65 "IBM Plex Sans",system-ui,"Segoe UI",sans-serif;overflow-x:hidden}
+img,video{display:block;max-width:100%;height:auto}
+a{color:var(--gold)}
+button{font:inherit;color:inherit}
+a:focus-visible,button:focus-visible,video:focus-visible,.stage:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--gutter)}
+h1,h2,h3{margin:0;font-family:"Kilndeep Display","IBM Plex Sans",system-ui,sans-serif;font-weight:700;letter-spacing:.04em;line-height:1.08;text-transform:uppercase}
+section{padding:clamp(2.75rem,7vw,5.5rem) 0 0}
+
+/* Things that rise into place when they come into view. --i staggers a group. */
+.motion .rise{opacity:0;transform:translateY(1.2rem);transition:opacity .9s var(--ease),transform .9s var(--ease);transition-delay:calc(var(--i,0)*90ms)}
+.motion .in .rise,.motion .rise.in{opacity:1;transform:none}
+
+/* The bar that follows you down the page once the hero is gone. */
+.nav{position:fixed;top:0;left:0;right:0;z-index:30;background:rgba(10,17,22,.84);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--rule);transform:translateY(-101%);visibility:hidden;transition:transform .4s var(--ease),visibility 0s .4s}
+.nav.on{transform:none;visibility:visible;transition:transform .4s var(--ease)}
+.nav .wrap{display:flex;align-items:center;gap:clamp(.9rem,3vw,2rem);height:3.5rem}
+.nav-logo img{height:1.15rem;width:auto}
+.nav-link{color:var(--soft);text-decoration:none;font-size:.82rem;letter-spacing:.14em;text-transform:uppercase}
+.nav-link:hover{color:var(--ink)}
+.nav .btn{margin-left:auto;padding:.5rem 1rem;font-size:.9rem;animation:none}
+@media (max-width:36rem){.nav-link{display:none}}
+
+/* The gold button: a slow ember breath, and a glint that crosses it under the pointer. */
+.btn{position:relative;display:inline-block;overflow:hidden;padding:.85rem 1.6rem;background:var(--gold);color:var(--on-gold);font-weight:600;text-decoration:none;border-radius:2px;box-shadow:0 0 0 1px var(--gold-deep),0 .5rem 1.6rem rgba(240,178,74,.18);transition:background .2s,transform .2s var(--ease)}
+.btn:hover{background:#f7c46a;transform:translateY(-1px)}
+.btn::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 38%,rgba(255,255,255,.6) 50%,transparent 62%);transform:translateX(-130%)}
+.motion .btn{animation:breath 4.5s ease-in-out infinite}
+.motion .btn:hover::after{transform:translateX(130%);transition:transform .75s var(--ease)}
+@keyframes breath{0%,100%{box-shadow:0 0 0 1px var(--gold-deep),0 .5rem 1.6rem rgba(240,178,74,.16)}50%{box-shadow:0 0 0 1px var(--gold-deep),0 .5rem 2.4rem rgba(240,178,74,.38)}}
+
+/* Hero. Narrow: the art, then the words. Wide: the art behind the words. */
+.hero{position:relative;background:var(--bg);overflow:hidden;overflow:clip}
+.hero-stage{position:relative;overflow:hidden;overflow:clip;aspect-ratio:4/3}
+.hero-layer{position:absolute;inset:0;will-change:transform}
+.hero-layer picture{position:absolute;inset:0}
+.hero-art{width:100%;height:100%;object-fit:cover;object-position:50% 50%}
+.motion .hero-art{animation:settle 2.8s var(--ease) both}
+@keyframes settle{from{transform:scale(1.1);filter:brightness(.45)}to{transform:scale(1);filter:brightness(1)}}
+.door-glow{position:absolute;left:var(--dx,50%);top:var(--dy,52%);width:var(--ds,14rem);height:var(--ds,14rem);margin:calc(var(--ds,14rem)/-2) 0 0 calc(var(--ds,14rem)/-2);border-radius:50%;background:radial-gradient(circle,rgba(255,184,72,.42),rgba(255,140,30,.14) 42%,transparent 70%);mix-blend-mode:screen;pointer-events:none;opacity:0}
+.motion .door-glow{animation:fire 6s 1.2s ease-in-out infinite}
+@keyframes fire{0%,100%{opacity:.62;transform:scale(1)}31%{opacity:.95;transform:scale(1.07)}58%{opacity:.7;transform:scale(.98)}80%{opacity:.9;transform:scale(1.04)}}
+.embers{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;mix-blend-mode:screen}
+.hero-inner{position:relative;margin-top:-3.5rem;padding-bottom:2.5rem}
+.hero-inner::before{content:"";position:absolute;inset:-4rem 0 auto 0;height:8rem;background:linear-gradient(to top,var(--bg) 45%,transparent);z-index:0}
+.hero-inner>*{position:relative;z-index:1}
+.logo-wrap{position:relative;display:block;width:min(100%,26rem);transform:translateX(-5.2%)} /* the wordmark's file has a glow margin; this seats the K on the text's left edge */
+.logo{width:100%}
+.motion .logo{animation:cast 1.6s .25s var(--ease) both}
+@keyframes cast{from{opacity:0;filter:blur(14px) brightness(2.2);transform:scale(1.06)}to{opacity:1;filter:none;transform:none}}
+.glint{position:absolute;inset:0;-webkit-mask:url("../assets/logo.png") center/100% 100% no-repeat;mask:url("../assets/logo.png") center/100% 100% no-repeat;background:linear-gradient(105deg,transparent 43%,rgba(255,246,222,.95) 50%,transparent 57%) 100% 0/260% 100% no-repeat;pointer-events:none;display:none}
+.motion .glint{display:block;animation:glint 8s 1.9s ease-in-out infinite}
+@keyframes glint{0%{background-position:100% 0}16%,100%{background-position:0 0}}
+.lede{max-width:31rem;margin:1.1rem 0 0}
+.cta{display:flex;flex-wrap:wrap;align-items:center;gap:.9rem 1.4rem;margin:1.6rem 0 0}
+/* The Steam logo follows Valve's brand guidelines: their own artwork, white on dark, standing alone with clear
+   space round it, never inside the button, and 50 px tall (their on-screen minimum). */
+.steam{display:inline-block;margin:0 .6rem;line-height:0;opacity:.9;transition:opacity .2s}
+.steam:hover{opacity:1}
+.steam img{height:50px;width:auto}
+.quiet{color:var(--ink);text-underline-offset:.25em}
+.quiet:hover{color:var(--gold)}
+.when{margin:1.3rem 0 0;color:var(--soft);font-size:.9rem;letter-spacing:.18em;text-transform:uppercase}
+.lang-note{margin:1.4rem 0 0;color:var(--soft);font-size:.95rem}
+@media (min-width:60rem){
+  .hero{min-height:clamp(34rem,48vw,45rem);display:flex;align-items:flex-end}
+  .hero-stage{position:absolute;inset:0;aspect-ratio:auto}
+  .hero-art{object-position:20% 50%}
+  .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to right,rgba(10,17,22,.82) 0%,rgba(10,17,22,.45) 34%,transparent 56%),linear-gradient(to top,var(--bg) 0%,transparent 38%);pointer-events:none}
+  .hero .wrap{position:relative;z-index:1;width:100%}
+  .hero-inner{margin-top:0;padding:4rem 0 4rem}
+  .hero-inner::before{display:none}
+  .lede{max-width:29rem}
+}
+
+/* The numbers. */
+.stats{padding-top:clamp(1.5rem,4vw,2.5rem)}
+.stats ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5rem,1fr));gap:1.5rem 1rem;margin:0;padding:1.6rem 0;list-style:none;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.stats b{display:block;font-family:"Kilndeep Display",sans-serif;font-size:clamp(2rem,5vw,3.1rem);line-height:1;letter-spacing:.03em;color:var(--gold);font-variant-numeric:tabular-nums}
+.stats span{display:block;margin-top:.45rem;color:var(--soft);font-size:.86rem;letter-spacing:.12em;text-transform:uppercase}
+
+/* Trailers and screenshots. Without scripts the slides simply stack. */
+.stage{position:relative;display:grid;gap:1rem}
+.slide{position:relative;margin:0;border:1px solid var(--rule);background:#000}
+.slide video,.slide img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.play,.arrow,.thumbs,.media-meta,.lightbox{display:none}
+.js .stage{display:block;aspect-ratio:16/9;overflow:hidden;overflow:clip;border:1px solid var(--rule);background:#000;touch-action:pan-y}
+.js .slide{position:absolute;inset:0;border:0;opacity:0;visibility:hidden;transform:translateX(calc(var(--dir,1)*2.5%)) scale(1.03);transition:opacity .7s var(--ease),transform .9s var(--ease),visibility 0s .7s}
+.js .slide.on{opacity:1;visibility:visible;transform:none;transition:opacity .7s var(--ease),transform .9s var(--ease)}
+.js .slide video,.js .slide img{height:100%}
+.js .slide a{display:block;height:100%;cursor:zoom-in}
+.js .play{display:grid;place-items:center;position:absolute;inset:0;width:100%;border:0;padding:0;background:radial-gradient(circle,rgba(10,17,22,.1),rgba(10,17,22,.55));cursor:pointer}
+.play i{display:grid;place-items:center;width:clamp(3.6rem,9vw,5.4rem);aspect-ratio:1;border-radius:50%;background:var(--gold);box-shadow:0 0 0 1px var(--gold-deep),0 0 3rem rgba(240,178,74,.45);transition:transform .3s var(--ease)}
+.play:hover i{transform:scale(1.08)}
+.play svg{width:38%;margin-left:8%;fill:var(--on-gold)}
+.motion .play i{animation:beat 2.8s ease-in-out infinite}
+@keyframes beat{0%,100%{box-shadow:0 0 0 1px var(--gold-deep),0 0 2rem rgba(240,178,74,.35)}50%{box-shadow:0 0 0 1px var(--gold-deep),0 0 4.5rem rgba(240,178,74,.7)}}
+.slide.playing .play{display:none}
+.js .arrow{display:grid;place-items:center;position:absolute;top:50%;z-index:3;width:2.75rem;height:2.75rem;margin-top:-1.375rem;border:1px solid var(--rule);border-radius:50%;background:rgba(10,17,22,.72);cursor:pointer;opacity:.85;transition:opacity .2s,border-color .2s,transform .2s var(--ease)}
+.arrow:hover{opacity:1;border-color:var(--gold)}
+.arrow.prev{left:.75rem}.arrow.next{right:.75rem}
+.arrow.prev:hover{transform:translateX(-2px)}.arrow.next:hover{transform:translateX(2px)}
+.arrow svg{width:40%;fill:none;stroke:var(--ink);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.js .media-meta{display:flex;justify-content:space-between;gap:1rem;margin:.8rem 0 0;color:var(--soft);font-size:.9rem}
+.media-meta .cap{color:var(--ink)}
+.media-meta .count{font-variant-numeric:tabular-nums;letter-spacing:.08em}
+.js .thumbs{display:flex;gap:.5rem;margin:.8rem 0 0;padding:0 0 .5rem;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:thin;scrollbar-color:var(--rule) transparent}
+.thumb{position:relative;flex:1 0 6.5rem;max-width:9.2rem;padding:0;border:1px solid var(--rule);background:#000;cursor:pointer;scroll-snap-align:start;overflow:hidden;opacity:.55;transition:opacity .25s,border-color .25s,transform .25s var(--ease)}
+.thumb img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.thumb:hover{opacity:.9;transform:translateY(-2px)}
+.thumb.on{opacity:1;border-color:var(--gold)}
+.thumb.vid::before{content:"";position:absolute;left:.4rem;bottom:.4rem;width:1.3rem;height:1.3rem;border-radius:50%;background:var(--gold) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M3.4 2.2v5.6L8 5z' fill='%231a1206'/%3E%3C/svg%3E") center/100% no-repeat}
+.thumb .bar{position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--gold);transform:scaleX(0);transform-origin:left}
+.thumb.timing .bar{transform:scaleX(1);transition:transform var(--hold,5s) linear}
+.js .lightbox{display:none;max-width:none;max-height:none;width:100vw;height:100vh;margin:0;padding:clamp(.5rem,3vw,2.5rem);border:0;background:rgba(5,9,12,.94)}
+.js .lightbox[open]{display:grid;place-items:center}
+.lightbox::backdrop{background:rgba(5,9,12,.94)}
+.lightbox img{max-width:100%;max-height:100%;width:auto;border:1px solid var(--rule);cursor:zoom-out}
+.motion .lightbox[open] img{animation:zoom .35s var(--ease)}
+@keyframes zoom{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
+.lb-close{position:absolute;top:.75rem;right:.75rem;width:2.75rem;height:2.75rem;border:1px solid var(--rule);border-radius:50%;background:rgba(10,17,22,.8);font-size:1.4rem;line-height:1;cursor:pointer}
+.lb-close:hover{border-color:var(--gold)}
+
+/* A chapter: its picture as a band that unrolls, its title struck word by word, its words under. */
+.band{position:relative;margin:0;overflow:hidden;overflow:clip;border:1px solid var(--rule)}
+.band img{width:100%;aspect-ratio:2/1;object-fit:cover;object-position:82% 50%}
+.band::after{content:"";position:absolute;inset:0;background:linear-gradient(to right,rgba(10,17,22,.8) 0%,rgba(10,17,22,.35) 50%,transparent 75%)}
+.band h2{position:absolute;z-index:3;left:clamp(1rem,4vw,3rem);top:50%;transform:translateY(-50%);max-width:10em;font-size:clamp(1.35rem,4.6vw,2.9rem);color:var(--pale);text-shadow:0 2px 14px rgba(0,0,0,.6);text-wrap:balance}
+.band h2::after{content:"";display:block;width:4.2em;height:2px;margin-top:.55em;background:linear-gradient(90deg,var(--gold),rgba(240,178,74,0));transform-origin:left}
+@media (min-width:44rem){.band img{aspect-ratio:1560/400;object-position:50% 50%}}
+/* A curtain in the page's own colour draws back off the picture. (Clipping the band itself would hide it from the observer that reveals it.) */
+.motion .band{border-color:transparent;transition:border-color .6s .5s}
+.motion .band.in{border-color:var(--rule)}
+.motion .band::before{content:"";position:absolute;inset:0;z-index:2;background:var(--bg);transform-origin:right;transition:transform 1.15s var(--ease)}
+.motion .band.in::before{transform:scaleX(0)}
+.motion .band img{transform:translate3d(0,calc(var(--p,0)*-3.5%),0) scale(1.12);will-change:transform}
+.motion .band h2::after{transform:scaleX(0);transition:transform 1s .7s var(--ease)}
+.motion .band.in h2::after{transform:scaleX(1)}
+.w{display:inline-block;white-space:pre}
+.motion .band .w{opacity:0}
+.motion .band.in .w{animation:strike 1.5s var(--ease) both;animation-delay:calc(.35s + var(--i)*.11s)}
+@keyframes strike{0%{opacity:0;transform:translateY(.5em) scale(1.08);color:var(--hot);text-shadow:0 0 1.2em rgba(255,170,60,.95)}30%{opacity:1;transform:none;color:var(--hot);text-shadow:0 0 .9em rgba(255,170,60,.8)}100%{opacity:1;color:var(--pale);text-shadow:0 2px 14px rgba(0,0,0,.6)}}
+.words{max-width:44rem;margin:1.6rem 0 0;font-size:clamp(1.0625rem,1.5vw,1.16rem)}
+.words p{margin:0}
+@media (min-width:60rem){.chapter:nth-of-type(even) .words{margin-left:auto}}
+
+/* Features: eight cards, each with a little forge light that follows the pointer. */
+.features{display:grid;gap:.9rem;margin:1.6rem 0 0}
+@media (min-width:44rem){.features{grid-template-columns:1fr 1fr}}
+.card{position:relative;padding:1.4rem 1.5rem 1.5rem;border:1px solid var(--rule);background:radial-gradient(20rem circle at var(--mx,50%) var(--my,-60%),rgba(240,178,74,.13),transparent 62%),var(--bg-raised);transition:border-color .3s,transform .3s var(--ease)}
+.card:hover{border-color:rgba(240,178,74,.55);transform:translateY(-3px)}
+.card .n{display:block;font-family:"Kilndeep Display",sans-serif;font-size:.85rem;letter-spacing:.18em;color:var(--stone)}
+.card dt{margin-top:.35rem;font-weight:600;color:var(--gold)}
+.card dd{margin:.35rem 0 0}
+
+/* The ten smiths walk past as you scroll. */
+.smiths{margin-top:clamp(2.75rem,7vw,5.5rem);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);background:#0e181d;overflow:hidden;overflow:clip}
+.smiths img{width:100%;max-width:1560px;margin:0 auto}
+.motion .smiths img{width:112%;min-width:56rem;max-width:none;margin:0;transform:translate3d(var(--x,0px),0,0);will-change:transform}
+
+.close{position:relative;display:grid;place-items:end center;min-height:clamp(26rem,46vw,36rem);padding:0 0 clamp(3rem,7vw,5rem);text-align:center;background:linear-gradient(to bottom,var(--bg) 0%,rgba(10,17,22,.2) 30%,rgba(10,17,22,.35) 55%,var(--bg) 96%),url("../assets/hero.jpg") 50% 42%/cover no-repeat}
+.close h2{font-size:clamp(1.6rem,4.5vw,2.6rem);color:var(--pale);text-shadow:0 2px 18px rgba(0,0,0,.8)}
+.close .cta{justify-content:center}
+
+html:not(.motion) *,html:not(.motion) *::before,html:not(.motion) *::after{animation:none!important;transition:none!important}
+
+/* The language links. */
+.langs{display:flex;gap:.2rem;margin:0;padding:0;list-style:none;font-size:.82rem;letter-spacing:.06em}
+.langs a{display:block;padding:.3rem .6rem;color:var(--soft);text-decoration:none;border:1px solid transparent;border-radius:2px}
+.langs a:hover{color:var(--ink)}
+.langs a[aria-current]{color:var(--ink);border-color:var(--rule);background:rgba(10,17,22,.55)}
+.hero>.langs{position:absolute;z-index:3;top:1rem;right:var(--gutter)}
+footer .langs{margin:0 0 .9rem -.6rem}
+/* Chinese: the two Latin faces have no Chinese letters, so name the system's own and loosen the lines. */
+:lang(zh){font-family:"IBM Plex Sans","PingFang SC","Microsoft YaHei","Noto Sans SC","Source Han Sans SC",sans-serif}
+:lang(zh) h1,:lang(zh) h2,:lang(zh) h3,:lang(zh) .stats b{font-family:"Kilndeep Display","PingFang SC","Microsoft YaHei","Noto Sans SC","Source Han Sans SC",sans-serif;letter-spacing:.08em;line-height:1.25}
+:lang(zh) body{line-height:1.8}
+
+footer{border-top:1px solid var(--rule);padding:2rem 0 3rem;color:var(--soft);font-size:.92rem}
+footer ul{display:flex;flex-wrap:wrap;gap:.4rem 1.6rem;margin:0 0 .9rem;padding:0;list-style:none}
+footer a{color:var(--soft)}
+footer a:hover{color:var(--ink)}
+footer p{margin:0}
+footer .legal{margin-top:.9rem;font-size:.8rem;color:var(--stone)}
+</style>
+</head>
+<body>
+
+<nav class="nav" aria-label="页面">
+  <div class="wrap">
+    <a class="nav-logo" href="#top"><img src="../assets/logo.png" width="1280" height="263" alt="Kilndeep，返回顶部"></a>
+    <a class="nav-link" href="#media">预告片</a>
+    <a class="nav-link" href="#features">特色</a>
+    <a class="btn" href="https://store.steampowered.com/app/4993640/Kilndeep/?l=schinese">添加至 Steam 愿望单</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <ul class="langs"><li><a href="../" lang="en" hreflang="en">English</a></li><li><a href="../zh/" lang="zh-Hans" hreflang="zh-Hans" aria-current="page">简体中文</a></li></ul>
+  <div class="hero-stage">
+    <div class="hero-layer">
+      <picture>
+        <source media="(min-width:60rem)" srcset="../assets/hero.jpg">
+        <img class="hero-art" src="../assets/hero-1200.jpg" width="1200" height="388" alt="一名锻匠独自站在黑色崖壁上凿出的明亮门洞里，上方升起烟雾。">
+      </picture>
+      <div class="door-glow"></div>
+      <canvas class="embers" aria-hidden="true"></canvas>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="hero-inner">
+      <h1 class="logo-wrap"><img class="logo" src="../assets/logo.png" width="1280" height="263" alt="Kilndeep"><span class="glint" aria-hidden="true"></span></h1>
+      <p class="lede rise" style="--i:8">逐词锻造你的技能，再带着它们走出 Kilndeep，踏上长路。每条路都是全新生成的，在你之前倒下的锻匠仍站在路上。锻造，远行，倒下，再锻造。一款回合制 Roguelite，它记得每一个被它夺走的名字。</p>
+      <p class="cta rise" style="--i:11"><a class="btn" href="https://store.steampowered.com/app/4993640/Kilndeep/?l=schinese">添加至 Steam 愿望单</a> <a class="steam" href="https://store.steampowered.com/app/4993640/Kilndeep/?l=schinese" aria-label="Steam 上的 Kilndeep"><img src="../assets/steam-logo-inverse.svg" width="164" height="50" alt="Steam"></a> <a class="quiet" href="#media" data-play-trailer>观看预告片</a></p>
+      <p class="when rise" style="--i:13">2027 年推出</p>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="stats" aria-label="数字里的 Kilndeep">
+  <div class="wrap">
+    <ul data-reveal>
+      <li class="rise" style="--i:0"><b data-count="350" data-suffix="+">350+</b><span>个可供锻造的词</span></li>
+      <li class="rise" style="--i:1"><b data-count="8">8</b><span>类词</span></li>
+      <li class="rise" style="--i:2"><b data-count="1">1</b><span>个共享世界，每周一焕新</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="media" id="media" aria-label="预告片与截图">
+  <div class="wrap">
+    <div class="carousel rise" data-reveal>
+      <div class="stage" tabindex="0" role="group" aria-roledescription="carousel" aria-label="预告片与截图">
+        <figure class="slide on" data-label="电影式预告片" data-thumb="../assets/trailer-thumb.jpg">
+          <video controls preload="none" playsinline poster="../assets/trailer-poster.jpg" width="1280" height="720" aria-label="Kilndeep 电影式预告片"><source src="../assets/trailer-720p.mp4" type="video/mp4"></video>
+        </figure>
+        <figure class="slide" data-label="宿怨" data-thumb="../assets/grudge-thumb.jpg">
+          <video controls preload="none" playsinline poster="../assets/grudge-poster.jpg" width="1280" height="720" aria-label="Kilndeep 先导预告：宿怨"><source src="../assets/grudge-720p.mp4" type="video/mp4"></video>
+        </figure>
+        <figure class="slide" data-label="再咬一口" data-thumb="../assets/bite-thumb.jpg">
+          <video controls preload="none" playsinline poster="../assets/bite-poster.jpg" width="1280" height="720" aria-label="Kilndeep 先导预告：再咬一口"><source src="../assets/bite-720p.mp4" type="video/mp4"></video>
+        </figure>
+        <figure class="slide" data-label="工作台" data-thumb="../assets/shot-1-thumb.jpg">
+          <a href="../assets/shot-1.jpg"><img src="../assets/shot-1-thumb.jpg" data-full="../assets/shot-1.jpg" width="1920" height="1080" alt="工作台。技能在这里由词锻造而成，这些词按效果、修饰、目标、触发、条件和代价分列。" loading="lazy"></a>
+        </figure>
+        <figure class="slide" data-label="熔炉之王登场" data-thumb="../assets/shot-2-thumb.jpg">
+          <a href="../assets/shot-2.jpg"><img src="../assets/shot-2-thumb.jpg" data-full="../assets/shot-2.jpg" width="1920" height="1080" alt="一名首领在旗幡下进入战斗，旗幡上写着「熔炉之王」。" loading="lazy"></a>
+        </figure>
+        <figure class="slide" data-label="走出 Kilndeep 的路" data-thumb="../assets/shot-3-thumb.jpg">
+          <a href="../assets/shot-3.jpg"><img src="../assets/shot-3-thumb.jpg" data-full="../assets/shot-3.jpg" width="1920" height="1080" alt="第一块里程石处的路线图，道路从 Kilndeep 分岔，伸向各地。" loading="lazy"></a>
+        </figure>
+        <figure class="slide" data-label="开战前先读宿敌的技能" data-thumb="../assets/shot-4-thumb.jpg">
+          <a href="../assets/shot-4.jpg"><img src="../assets/shot-4-thumb.jpg" data-full="../assets/shot-4.jpg" width="1920" height="1080" alt="与一名宿敌锻匠的战斗，面板上列出了宿敌的每个技能。" loading="lazy"></a>
+        </figure>
+        <figure class="slide" data-label="每周排行榜" data-thumb="../assets/shot-5-thumb.jpg">
+          <a href="../assets/shot-5.jpg"><img src="../assets/shot-5-thumb.jpg" data-full="../assets/shot-5.jpg" width="1920" height="1080" alt="「大锻」的每周榜单，按锻匠抵达的里程石排名。" loading="lazy"></a>
+        </figure>
+        <button class="arrow prev" type="button" aria-label="上一个"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M6.5 1.5 3 5l3.5 3.5"/></svg></button>
+        <button class="arrow next" type="button" aria-label="下一个"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M3.5 1.5 7 5 3.5 8.5"/></svg></button>
+      </div>
+      <p class="media-meta"><span class="cap" aria-live="polite"></span><span class="count"></span></p>
+      <div class="thumbs" aria-label="选择预告片或截图"></div>
+    </div>
+  </div>
+</section>
+
+<section class="chapter">
+  <div class="wrap">
+    <figure class="band" data-reveal><img src="../assets/header-forge.jpg" width="1560" height="400" alt="一根被钳子夹着的炽热铁条在石槽中淬火。" loading="lazy"><h2>一词一词，锻造技能</h2></figure>
+    <div class="words rise" data-reveal><p>技能不是在路上捡来的，而是你亲手锻造的。选一个效果，定下目标，决定它何时触发，用修饰词为它淬炼，再付出代价。每个技能都是你亲手写下的一句话，可用的词超过 350 个。可以是三个词的小把戏，也可以是写满一页的厄运。只要铁砧接得住，它就能上阵。</p></div>
+  </div>
+</section>
+
+<section class="chapter">
+  <div class="wrap">
+    <figure class="band" data-reveal><img src="../assets/header-road.jpg" width="1560" height="400" alt="石路上，一名锻匠面对着一个苍白的锻匠幽魂。" loading="lazy"><h2>上路。倒下。再度相逢。</h2></figure>
+    <div class="words rise" data-reveal><p>每次征程都从 Kilndeep 走上一条新路，途经战斗、锻炉、秘市和更古怪的地方。在你之前倒下的锻匠仍立在他们倒下之处，每一个都是一场战斗。这条路确实有尽头。想见到它？祝你好运。至于上次杀死你的那个东西？它已经在「你的」路上等着了，而且怀着宿怨。</p></div>
+  </div>
+</section>
+
+<section class="chapter">
+  <div class="wrap">
+    <figure class="band" data-reveal><img src="../assets/header-week.jpg" width="1560" height="400" alt="一名锻匠沿着石板路走向山丘上冒着烟的巨窑。" loading="lazy"><h2>每周，同一个世界。</h2></figure>
+    <div class="words rise" data-reveal><p>每周一，「大锻」为所有人开启同一个世界。同样的土地，同样的变数，同样的可怖之物，还有一张本周的排行榜。比别人走得更远，或者抢在他们之前抵达路的尽头。</p></div>
+  </div>
+</section>
+
+<section class="chapter">
+  <div class="wrap">
+    <figure class="band" data-reveal><img src="../assets/header-land.jpg" width="1560" height="400" alt="一条路蜿蜒穿过绿意覆盖的废墟和立石，通向远山。" loading="lazy"><h2>一片自己书写的土地。</h2></figure>
+    <div class="words rise" data-reveal><p>同一条路不会走第二遍。每次征程都铺出自己的地图，远方的土地每次都重新塑成，带着各自的敌人和各自的名字。没有任何东西藏着底牌。第一击落下之前，你就能读到每个敌人的技能，所以一场硬仗是一道要解的谜，而不是一个要硬扛的陷阱。你做过的一切都会被永久记下。每一个被你击倒的首领，每一场完成的猎杀。这就是路以你之名记住的故事。</p></div>
+  </div>
+</section>
+
+<section class="chapter" id="features">
+  <div class="wrap">
+    <figure class="band" data-reveal><img src="../assets/header-features.jpg" width="1560" height="400" alt="一把锤子靠在一块开裂的铁砧上，裂缝里有一道金线。" loading="lazy"><h2>特色</h2></figure>
+    <dl class="features" data-reveal>
+      <div class="card rise" style="--i:0"><span class="n" aria-hidden="true">01</span><dt>亲手锻造的技能</dt><dd>350 多个词，一个配方都没有，只有预算。只要你付得起这句话，它就任你挥舞。</dd></div>
+      <div class="card rise" style="--i:1"><span class="n" aria-hidden="true">02</span><dt>路记得倒下的人</dt><dd>在你之前倒下的锻匠徘徊在他们倒下的路上，每个幽魂都是一场战斗。击败一个，就有一座石冢立在那里。上次杀死你的东西会回来再战一场，只此一次。永远不需要实时联机。</dd></div>
+      <div class="card rise" style="--i:2"><span class="n" aria-hidden="true">03</span><dt>一条有尽头的路</dt><dd>这条路不会永远延伸下去。它在远离 Kilndeep 的某处终结，而尽头附近等着什么，要你自己去发现。</dd></div>
+      <div class="card rise" style="--i:3"><span class="n" aria-hidden="true">04</span><dt>猎杀具名者</dt><dd>路上的传闻说起一些有自己名号的可怖之物。循着传闻，找到具名者，把它们击倒。</dd></div>
+      <div class="card rise" style="--i:4"><span class="n" aria-hidden="true">05</span><dt>每条路都有回报</dt><dd>无论胜败，你都会带着金币回家。在两次上路之间，把它花在更好的锻炉和更好的装备上，下次出发时准备得更充分。</dd></div>
+      <div class="card rise" style="--i:5"><span class="n" aria-hidden="true">06</span><dt>读得懂的战斗</dt><dd>没有敌人藏着底牌。它的每个技能在开战前都摆在那里供你阅读，所以输了是一课，赢了是你自己的本事。</dd></div>
+      <div class="card rise" style="--i:6"><span class="n" aria-hidden="true">07</span><dt>值得追逐的收藏</dt><dd>350 多个词等你去找，传闻会指引你找到缺的那些。填满整面墙要花上几周，也许几个月。</dd></div>
+      <div class="card rise" style="--i:7"><span class="n" aria-hidden="true">08</span><dt>适合直播的设置</dt><dd>可以关闭伤害数字、隐藏玩家名字并减弱动态效果。全程内置光敏防护措施。</dd></div>
+    </dl>
+  </div>
+</section>
+
+<div class="smiths"><img src="../assets/smiths.jpg" width="1560" height="280" alt="十名锻匠站成一排，各有各的工具和神态。" loading="lazy"></div>
+
+<section class="close">
+  <div class="wrap" data-reveal>
+    <h2 class="rise">2027 年推出</h2>
+    <p class="cta rise" style="--i:2"><a class="btn" href="https://store.steampowered.com/app/4993640/Kilndeep/?l=schinese">添加至 Steam 愿望单</a> <a class="steam" href="https://store.steampowered.com/app/4993640/Kilndeep/?l=schinese" aria-label="Steam 上的 Kilndeep"><img src="../assets/steam-logo-inverse.svg" width="164" height="50" alt="Steam"></a></p>
+    <p class="lang-note rise" style="--i:4">本作目前仅支持英文，简体中文版正在制作中。</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <ul>
+      <li><a href="../privacy/">隐私政策</a></li>
+      <li><a href="https://store.steampowered.com/dev/otterpawpress">Steam 上的 Otter Paw Press</a></li>
+      <li><a href="mailto:otterpawpress@gmail.com">otterpawpress@gmail.com</a></li>
+    </ul>
+    <ul class="langs"><li><a href="../" lang="en" hreflang="en">English</a></li><li><a href="../zh/" lang="zh-Hans" hreflang="zh-Hans" aria-current="page">简体中文</a></li></ul>
+    <p>Kilndeep 由 <a href="../../">Otter Paw Press</a> 制作。</p>
+    <p class="legal">©2026 Valve Corporation。Steam 和 Steam 徽标均为 Valve Corporation 在美国和/或其他国家（地区）的商标和/或注册商标。</p>
+  </div>
+</footer>
+
+<dialog class="lightbox" aria-label="截图"><img alt=""><button class="lb-close" type="button" aria-label="关闭">&times;</button></dialog>
+
+<script>
+(() => {
+  const root = document.documentElement;
+  const motion = root.classList.contains('motion');
+  const $ = (s, el = document) => el.querySelector(s);
+  const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+  const T = {"play_prefix":"播放：","show_prefix":"查看："};
+  try {
+
+  /* ---------- reveal on view ---------- */
+  const seen = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    e.target.classList.add('in');
+    seen.unobserve(e.target);
+    $$('[data-count]', e.target).forEach(countUp);
+  }), { threshold: .18, rootMargin: '0px 0px -6% 0px' });
+  $$('[data-reveal]').forEach(el => seen.observe(el));
+  requestAnimationFrame(() => $('.hero-inner').classList.add('in'));
+
+  function countUp(el) {
+    if (!motion) return;
+    const to = +el.dataset.count, suffix = el.dataset.suffix || '', t0 = performance.now(), dur = 1500;
+    const step = now => {
+      const k = Math.min(1, (now - t0) / dur), eased = 1 - Math.pow(1 - k, 3);
+      el.textContent = Math.round(to * eased) + (k === 1 ? suffix : '');
+      if (k < 1) requestAnimationFrame(step);
+    };
+    el.textContent = '0';
+    requestAnimationFrame(step);
+  }
+
+  /* ---------- titles struck word by word ---------- */
+  $$('.band h2').forEach(h => {
+    const text = h.textContent.trim();
+    h.setAttribute('aria-label', text);
+    h.textContent = '';
+    (/^(zh|ja)/.test(root.lang) ? (text.match(/.[\u3001\u3002\uff0c\uff01\uff1f\uff1b\uff1a\u300d\u300f\uff09\u2026]*/gu) || []) : text.split(' ')) /* a closing mark stays with its character, so no line starts with one */.forEach((word, i, all) => {
+      const s = document.createElement('span');
+      s.className = 'w'; s.style.setProperty('--i', i); s.setAttribute('aria-hidden', 'true');
+      s.textContent = word;
+      h.append(s, i < all.length - 1 && !/^(zh|ja)/.test(root.lang) ? ' ' : '');
+    });
+  });
+
+  /* ---------- the bar that follows ---------- */
+  const nav = $('.nav'), hero = $('.hero');
+  new IntersectionObserver(([e]) => nav.classList.toggle('on', !e.isIntersecting), { rootMargin: '-56px 0px 0px 0px' }).observe(hero);
+
+  /* ---------- features: the forge light follows the pointer ---------- */
+  $$('.card').forEach(c => c.addEventListener('pointermove', e => {
+    const r = c.getBoundingClientRect();
+    c.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+    c.style.setProperty('--my', (e.clientY - r.top) + 'px');
+  }));
+
+  /* ---------- carousel ---------- */
+  const car = $('.carousel'), stage = $('.stage', car), slides = $$('.slide', stage);
+  const cap = $('.cap', car), count = $('.count', car), strip = $('.thumbs', car), box = $('.lightbox');
+  const HOLD = 5200;
+  let at = 0, timer = 0, inView = false, held = false, swiped = -1e9;
+
+  const thumbs = slides.map((s, i) => {
+    const v = $('video', s), b = document.createElement('button');
+    b.type = 'button'; b.className = 'thumb' + (v ? ' vid' : '');
+    b.setAttribute('aria-label', (v ? T.play_prefix : T.show_prefix) + s.dataset.label);
+    b.innerHTML = '<img src="' + s.dataset.thumb + '" alt="" loading="lazy"><span class="bar"></span>';
+    b.addEventListener('click', () => go(i, true));
+    strip.append(b);
+    if (v) {
+      const p = document.createElement('button');
+      p.type = 'button'; p.className = 'play'; p.setAttribute('aria-label', T.play_prefix + s.dataset.label);
+      p.innerHTML = '<i><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2.6 1.4v7.2L8.6 5z"/></svg></i>';
+      p.addEventListener('click', () => v.play());
+      s.append(p);
+      v.addEventListener('play', () => { s.classList.add('playing'); stop(); });
+      v.addEventListener('ended', () => { s.classList.remove('playing'); go(at + 1); });
+    } else {
+      $('a', s).addEventListener('click', e => { e.preventDefault(); if (performance.now() - swiped > 500) openBox(); });
+    }
+    return b;
+  });
+
+  function go(i, byHand) {
+    const n = slides.length, next = ((i % n) + n) % n;
+    if (next !== at) {
+      const v = $('video', slides[at]);
+      if (v && !v.paused) v.pause();
+      const dir = (i > at ? 1 : -1);
+      slides[next].style.setProperty('--dir', dir);
+      slides[at].style.setProperty('--dir', -dir);
+      slides[at].classList.remove('on'); thumbs[at].classList.remove('on', 'timing');
+      at = next;
+    }
+    const s = slides[at], img = $('img[data-full]', s);
+    if (img) { img.src = img.dataset.full; img.removeAttribute('data-full'); }
+    const ahead = $('img[data-full]', slides[(at + 1) % n]);
+    if (ahead) new Image().src = ahead.dataset.full;
+    s.classList.add('on'); thumbs[at].classList.add('on');
+    cap.textContent = s.dataset.label;
+    count.textContent = (at + 1) + ' / ' + n;
+    const t = thumbs[at];
+    strip.scrollTo({ left: t.offsetLeft - (strip.clientWidth - t.offsetWidth) / 2, behavior: motion ? 'smooth' : 'auto' });
+    arm();
+  }
+
+  /* A screenshot holds for a few seconds and moves on; a trailer waits to be played, and moves on when it ends. */
+  function stop() { clearTimeout(timer); thumbs.forEach(t => t.classList.remove('timing')); }
+  function arm() {
+    stop();
+    if (!motion || !inView || held || box.open || document.hidden || $('video', slides[at])) return;
+    const t = thumbs[at];
+    t.style.setProperty('--hold', HOLD + 'ms');
+    void t.offsetWidth; t.classList.add('timing');
+    timer = setTimeout(() => go(at + 1), HOLD);
+  }
+  new IntersectionObserver(([e]) => { inView = e.isIntersecting; if (!inView) { const v = $('video', slides[at]); if (v && !v.paused) v.pause(); } arm(); }, { threshold: .5 }).observe(stage);
+  car.addEventListener('pointerenter', () => { held = true; stop(); });
+  car.addEventListener('focusin', () => { if (car.querySelector(':focus-visible')) { held = true; stop(); } });
+  ['pointerleave', 'focusout'].forEach(ev => car.addEventListener(ev, () => { held = car.matches(':hover') || !!car.querySelector(':focus-visible'); arm(); }));
+  document.addEventListener('visibilitychange', arm);
+
+  $('.prev', stage).addEventListener('click', () => go(at - 1, true));
+  $('.next', stage).addEventListener('click', () => go(at + 1, true));
+  stage.addEventListener('keydown', e => {
+    if (e.target.tagName === 'VIDEO') return;
+    if (e.key === 'ArrowLeft') { e.preventDefault(); go(at - 1, true); }
+    if (e.key === 'ArrowRight') { e.preventDefault(); go(at + 1, true); }
+  });
+  let downX = null;
+  stage.addEventListener('pointerdown', e => { downX = (e.pointerType === 'mouse' || e.target.tagName === 'VIDEO') ? null : e.clientX; });
+  stage.addEventListener('pointerup', e => {
+    if (downX === null) return;
+    const dx = e.clientX - downX; downX = null;
+    if (Math.abs(dx) > 44) { swiped = performance.now(); go(at + (dx < 0 ? 1 : -1), true); }
+  });
+
+  function openBox() {
+    const img = $('img', slides[at]);
+    $('img', box).src = img.currentSrc || img.src; $('img', box).alt = img.alt;
+    box.showModal(); stop();
+  }
+  box.addEventListener('click', () => box.close());
+  box.addEventListener('close', arm);
+  box.addEventListener('keydown', e => {
+    if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+    const step = e.key === 'ArrowRight' ? 1 : -1; let i = at;
+    do { i = (i + step + slides.length) % slides.length; } while ($('video', slides[i]));
+    go(i, true);
+    const img = $('img', slides[at]); $('img', box).src = img.currentSrc || img.src; $('img', box).alt = img.alt;
+  });
+  go(0);
+
+  $$('[data-play-trailer]').forEach(a => a.addEventListener('click', () => {
+    go(0, true);
+    $('video', slides[0]).play().catch(() => {});
+  }));
+
+  /* ---------- everything below only moves ---------- */
+  if (!motion) return;
+
+  /* scroll: the hero drifts, each band's picture slides in its frame, the smiths walk past */
+  const layer = $('.hero-layer'), bands = $$('.band'), smiths = $('.smiths'), smithsImg = $('img', smiths);
+  let ticking = false;
+  function onScroll() {
+    ticking = false;
+    const vh = innerHeight, y = scrollY;
+    if (y < hero.offsetHeight) layer.style.transform = 'translate3d(0,' + (y * .28).toFixed(1) + 'px,0)';
+    for (const b of bands) {
+      const r = b.getBoundingClientRect();
+      if (r.bottom < -50 || r.top > vh + 50) continue;
+      b.style.setProperty('--p', (((r.top + r.height / 2) - vh / 2) / (vh / 2 + r.height / 2)).toFixed(3));
+    }
+    const r = smiths.getBoundingClientRect();
+    if (r.bottom > 0 && r.top < vh) {
+      const k = Math.min(1, Math.max(0, (vh - r.top) / (vh + r.height)));
+      smiths.style.setProperty('--x', (-(smithsImg.offsetWidth - smiths.clientWidth) * k).toFixed(1) + 'px');
+    }
+  }
+  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
+  addEventListener('resize', onScroll);
+  onScroll();
+
+  /* embers rising from the lit doorway */
+  const cv = $('.embers'), ctx = cv.getContext('2d'), art = $('.hero-art'), stageEl = $('.hero-stage');
+  const NAT_W = 3840, NAT_H = 1240, DOOR = { x: .5025, top: .40, bottom: .60 };
+  let door = { x: 0, y0: 0, y1: 0, h: 1 }, W = 0, H = 0, dpr = 1, parts = [], last = 0, live = true, raf = 0;
+  function place() {
+    const r = stageEl.getBoundingClientRect();
+    dpr = Math.min(2, devicePixelRatio || 1);
+    W = r.width; H = r.height; cv.width = W * dpr; cv.height = H * dpr;
+    const s = Math.max(W / NAT_W, H / NAT_H);
+    const pos = getComputedStyle(art).objectPosition.split(' ').map(parseFloat);
+    const ox = (W - NAT_W * s) * (pos[0] / 100), oy = (H - NAT_H * s) * ((pos[1] ?? 50) / 100);
+    door = { x: ox + DOOR.x * NAT_W * s, y0: oy + DOOR.top * NAT_H * s, y1: oy + DOOR.bottom * NAT_H * s, h: (DOOR.bottom - DOOR.top) * NAT_H * s };
+    const g = $('.door-glow');
+    g.style.setProperty('--dx', door.x + 'px');
+    g.style.setProperty('--dy', ((door.y0 + door.y1) / 2) + 'px');
+    g.style.setProperty('--ds', (door.h * 3.1) + 'px');
+  }
+  /* A spark is a soft speck stamped from one small picture and screened onto the art, sized off the doorway
+     so it stays in scale on any screen. A hard-edged dot sits on top of the painting instead of in it. */
+  const dot = document.createElement('canvas'); dot.width = dot.height = 32;
+  {
+    const g = dot.getContext('2d'), grad = g.createRadialGradient(16, 16, 0, 16, 16, 16);
+    grad.addColorStop(0, 'rgba(255,206,140,.95)'); grad.addColorStop(.22, 'rgba(255,164,70,.5)');
+    grad.addColorStop(.55, 'rgba(255,130,40,.12)'); grad.addColorStop(1, 'rgba(255,120,30,0)');
+    g.fillStyle = grad; g.fillRect(0, 0, 32, 32);
+  }
+  function spawn() {
+    const h = door.h; /* they leave by the top of the arch and ride the smoke up and to the left */
+    return { x: door.x + (Math.random() - .5) * h * .3, y: door.y0 - h * .06 + Math.random() * h * .3,
+      vx: -(.09 + Math.random() * .2) * h, vy: -(.08 + Math.random() * .17) * h, age: 0, life: 1.6 + Math.random() * 2.4,
+      r: h * (.016 + Math.random() * .02), sway: Math.random() * 6.28, heat: .5 + Math.random() * .5 };
+  }
+  function step(dt) {
+    const want = W < 700 ? 18 : 34;
+    if (parts.length < want && Math.random() < dt * 9) parts.push(spawn());
+    parts = parts.filter(p => (p.age += dt) < p.life);
+    for (const p of parts) {
+      p.sway += dt * 1.9;
+      p.x += (p.vx + Math.sin(p.sway) * door.h * .035) * dt; p.y += p.vy * dt;
+    }
+  }
+  function draw() {
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, W, H);
+    ctx.globalCompositeOperation = 'lighter';
+    for (const p of parts) {
+      const k = p.age / p.life, r = p.r * (1 - k * .45);
+      ctx.globalAlpha = Math.pow(Math.sin(Math.PI * k), .8) * p.heat * (.78 + .22 * Math.sin(p.age * 9 + p.sway));
+      ctx.drawImage(dot, p.x - r, p.y - r, r * 2, r * 2);
+    }
+    ctx.globalAlpha = 1;
+  }
+  function frame(now) {
+    raf = 0;
+    if (!live) return;
+    const dt = Math.min(.05, (now - last) / 1000 || 0); last = now;
+    step(dt); draw();
+    raf = requestAnimationFrame(frame);
+  }
+  function wake(on) { live = on && !document.hidden; if (live && !raf) { last = performance.now(); raf = requestAnimationFrame(frame); } }
+  new IntersectionObserver(([e]) => wake(e.isIntersecting)).observe(stageEl);
+  document.addEventListener('visibilitychange', () => wake(hero.getBoundingClientRect().bottom > 0));
+  addEventListener('resize', place);
+  art.addEventListener('load', place);
+  place();
+  for (let i = 0; i < 260; i++) step(1 / 30); /* arrive with the air already full of them */
+  draw();
+
+  } catch (err) {
+    /* If anything here fails, fall back to the plain page instead of leaving things hidden. */
+    root.classList.remove('motion');
+    console.error(err);
+  }
+})();
+</script>
+</body>
+</html>
