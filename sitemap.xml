@@ -18,4 +18,7 @@
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://otterpawpress.github.io/kilndeep/zh/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://otterpawpress.github.io/kilndeep/"/>
   </url>
+  <url>
+    <loc>https://otterpawpress.github.io/kilndeep/press/</loc>
+  </url>
 </urlset>

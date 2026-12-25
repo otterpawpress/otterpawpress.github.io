@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kilndeep · Press kit</title>
+<meta name="description" content="Kilndeep press kit: the fact sheet, the description, trailers, screenshots, the logo and key art, and who to write to.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Kilndeep · Press kit">
+<meta property="og:description" content="Kilndeep press kit: the fact sheet, the description, trailers, screenshots, the logo and key art, and who to write to.">
+<meta property="og:url" content="https://otterpawpress.github.io/kilndeep/press/">
+<link rel="canonical" href="https://otterpawpress.github.io/kilndeep/press/">
+<meta property="og:image" content="https://otterpawpress.github.io/kilndeep/assets/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0a1116">
+<link rel="icon" type="image/png" href="../assets/icon.png">
+<link rel="preload" href="../assets/fonts/KilndeepDisplay-Bold.woff" as="font" type="font/woff" crossorigin>
+<style>
+/* The press kit: the game page's colours and faces, laid out as a document. No scripts, nothing that moves. */
+@font-face{font-family:"Kilndeep Display";src:url("../assets/fonts/KilndeepDisplay-Bold.woff") format("woff");font-weight:700;font-display:swap}
+@font-face{font-family:"IBM Plex Sans";src:url("../assets/fonts/IBMPlexSans-Regular.woff") format("woff");font-weight:400;font-display:swap}
+@font-face{font-family:"IBM Plex Sans";src:url("../assets/fonts/IBMPlexSans-SemiBold.woff") format("woff");font-weight:600;font-display:swap}
+:root{
+  --bg:#0a1116;--bg-raised:#101a21;--rule:#22313a;
+  --ink:#e6dcc6;--soft:#a3adab;--stone:#7f8f96;--pale:#f3efe6;
+  --gold:#f0b24a;--gold-deep:#c98a26;--on-gold:#1a1206;
+  --wrap:70rem;--gutter:clamp(1rem,4vw,2.5rem);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:1rem}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.65 "IBM Plex Sans",system-ui,"Segoe UI",sans-serif;overflow-x:hidden}
+img{display:block;max-width:100%;height:auto}
+a{color:var(--gold);text-underline-offset:.2em}
+a:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--gutter)}
+h1,h2,h3{margin:0;font-family:"Kilndeep Display","IBM Plex Sans",system-ui,sans-serif;font-weight:700;letter-spacing:.04em;line-height:1.1;text-transform:uppercase}
+p{margin:0}
+
+.top{border-bottom:1px solid var(--rule);background:linear-gradient(to bottom,rgba(10,17,22,.55),var(--bg)),url("../assets/hero-1200.jpg") 20% 40%/cover no-repeat}
+.top .wrap{padding-top:clamp(1.5rem,5vw,3rem);padding-bottom:clamp(1.5rem,5vw,2.75rem)}
+.back{display:inline-block;color:var(--soft);font-size:.9rem;text-decoration:none}
+.back:hover{color:var(--ink)}
+.back::before{content:"";display:inline-block;width:.5em;height:.5em;margin-right:.55em;border-left:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-.1em)}
+.mark{display:block;width:min(100%,22rem);margin:1.4rem 0 0;transform:translateX(-5.2%)} /* the wordmark's file has a glow margin */
+h1{margin:.5rem 0 0;font-size:clamp(1.5rem,4.5vw,2.3rem);color:var(--pale)}
+.usage{max-width:38rem;margin:.9rem 0 0;color:var(--soft)}
+.jump{display:flex;flex-wrap:wrap;gap:.3rem 1.3rem;margin:1.4rem 0 0;padding:0;list-style:none;font-size:.82rem;letter-spacing:.14em;text-transform:uppercase}
+.jump a{color:var(--soft);text-decoration:none}
+.jump a:hover{color:var(--gold)}
+
+/* Narrow: the fact sheet, then the rest. Wide: the fact sheet stays at the left while the rest scrolls. */
+.layout{display:grid;gap:clamp(2rem,5vw,3.5rem);padding-top:clamp(2rem,5vw,3.5rem);padding-bottom:clamp(3rem,7vw,5rem)}
+@media (min-width:60rem){
+  .layout{grid-template-columns:19rem minmax(0,1fr);align-items:start}
+  .facts{position:sticky;top:1.5rem}
+}
+.facts{padding:1.4rem 1.5rem 1.5rem;border:1px solid var(--rule);background:var(--bg-raised)}
+h2{font-size:clamp(1.2rem,2.6vw,1.55rem);color:var(--pale)}
+h2::after{content:"";display:block;width:3.4em;height:2px;margin-top:.5em;background:linear-gradient(90deg,var(--gold),rgba(240,178,74,0))}
+.facts dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));gap:.95rem 1.5rem;margin:1.2rem 0 0}
+.facts dt{color:var(--stone);font-size:.78rem;letter-spacing:.14em;text-transform:uppercase}
+.facts dd{margin:.15rem 0 0;overflow-wrap:anywhere}
+.body>section+section{margin-top:clamp(2.5rem,6vw,4rem)}
+.prose{max-width:44rem}
+.prose p{margin-top:1.1rem}
+.prose .lede{font-size:clamp(1.1rem,1.7vw,1.22rem);color:var(--pale)}
+h3{margin-top:1.9rem;font-size:1rem;letter-spacing:.08em;color:var(--gold)}
+h3+p{margin-top:.45rem}
+.numbers{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5rem,1fr));gap:1.3rem 1rem;margin:1.4rem 0 0;padding:1.3rem 0;list-style:none;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.numbers b{display:block;font-family:"Kilndeep Display",sans-serif;font-size:clamp(1.8rem,4vw,2.5rem);line-height:1;letter-spacing:.03em;color:var(--gold)}
+.numbers span{display:block;margin-top:.4rem;color:var(--soft);font-size:.82rem;letter-spacing:.12em;text-transform:uppercase}
+.feats{max-width:44rem;margin:1.2rem 0 0}
+.feats dt{margin-top:1.1rem;font-weight:600;color:var(--gold)}
+.feats dd{margin:.25rem 0 0}
+
+/* Pictures and videos: a grid of framed tiles, each with its name and its download under it. */
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,15rem),1fr));gap:1.1rem;margin:1.4rem 0 0;padding:0;list-style:none}
+.tile a.pic{display:block;border:1px solid var(--rule);background:#000;transition:border-color .2s}
+.tile a.pic:hover{border-color:var(--gold)}
+.tile img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.tile.fit img{object-fit:contain;background:#0e181d;padding:8%}
+.tile.tall img{object-fit:contain;background:#0e181d}
+.tile b{display:block;margin-top:.55rem;font-weight:600}
+.tile span{display:block;color:var(--soft);font-size:.9rem}
+.get{margin:1.3rem 0 0}
+.btn{display:inline-block;padding:.7rem 1.3rem;background:var(--gold);color:var(--on-gold);font-weight:600;text-decoration:none;border-radius:2px;box-shadow:0 0 0 1px var(--gold-deep)}
+.btn:hover{background:#f7c46a}
+.size{margin-left:.8rem;color:var(--soft);font-size:.9rem}
+
+footer{border-top:1px solid var(--rule);padding:2rem 0 3rem;color:var(--soft);font-size:.92rem}
+footer ul{display:flex;flex-wrap:wrap;gap:.4rem 1.6rem;margin:0 0 .9rem;padding:0;list-style:none}
+footer a{color:var(--soft)}
+footer a:hover{color:var(--ink)}
+footer .legal{margin-top:.9rem;font-size:.8rem;color:var(--stone)}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="back" href="../">Back to the Kilndeep page</a>
+    <img class="mark" src="../assets/logo.png" width="1280" height="263" alt="Kilndeep">
+    <h1>Press kit</h1>
+    <p class="usage">Everything on this page may be used in coverage of Kilndeep.</p>
+    <nav aria-label="On this page">
+      <ul class="jump">
+        <li><a href="#facts">Fact sheet</a></li>
+        <li><a href="#about">About the game</a></li>
+        <li><a href="#features">Features</a></li>
+        <li><a href="#trailers">Trailers</a></li>
+        <li><a href="#screenshots">Screenshots</a></li>
+        <li><a href="#art">Logo and key art</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap layout">
+  <aside class="facts" id="facts" aria-labelledby="facts-h">
+    <h2 id="facts-h">Fact sheet</h2>
+    <dl>
+      <div><dt>Developer and publisher</dt><dd>Otter Paw Press</dd></div>
+      <div><dt>Release</dt><dd>2027</dd></div>
+      <div><dt>Platform</dt><dd>Windows PC, on Steam</dd></div>
+      <div><dt>Genre</dt><dd>Turn-based roguelite</dd></div>
+      <div><dt>Players</dt><dd>Single player, with asynchronous online play</dd></div>
+      <div><dt>Price</dt><dd>To be announced</dd></div>
+      <div><dt>Language</dt><dd>English</dd></div>
+      <div><dt>Website</dt><dd><a href="https://otterpawpress.github.io/kilndeep/">otterpawpress.github.io/kilndeep</a></dd></div>
+      <div><dt>Steam</dt><dd><a href="https://store.steampowered.com/app/4993640/Kilndeep/">Kilndeep on Steam</a></dd></div>
+      <div><dt>Contact</dt><dd><a href="mailto:otterpawpress@gmail.com">otterpawpress@gmail.com</a></dd></div>
+    </dl>
+  </aside>
+
+  <div class="body">
+    <section id="about" aria-labelledby="about-h">
+      <h2 id="about-h">About the game</h2>
+      <div class="prose">
+        <p class="lede">Forge your abilities word by word, then carry them out of Kilndeep and down the road. Every road is newly generated, and the smiths who fell before you still stand on it. Forge, roam, fall, forge again. A turn-based roguelite that remembers every name it takes.</p>
+        <h3>Forge abilities word by word</h3>
+        <p>You don't find abilities on the road, you forge them. Choose an effect, aim it, decide when it fires, temper it with modifiers, and pay its cost. Every ability is a sentence of words you write yourself, drawn from more than 350 of them. A three-word cantrip or a page-long doom. If the anvil will take it, it fights.</p>
+        <h3>Take the road. Fall. Be met again.</h3>
+        <p>Every run takes a new road out of Kilndeep, through fights, forges, caches and stranger places. Smiths who fell before you still stand where they fell, and every one of them is a fight. The road does have an end. Good luck seeing it. And whatever killed you last time? It is already waiting on YOUR road, and it holds a grudge.</p>
+        <h3>One world, every week.</h3>
+        <p>Every Monday the Great Forging opens one world for everyone. The same land, the same twists, the same terrors, and one leaderboard for the week. Go farther than the rest, or reach the road's end before they do.</p>
+        <h3>A land that writes itself.</h3>
+        <p>The road is never the same road twice. Every run lays its own map, and the far lands are raised new each time, with their own foes and their own names. Nothing hides its hand. You can read every enemy's abilities before the first blow, so a hard fight is a puzzle to solve, not a gotcha to survive. And everything you do is written down for good. Every boss felled, every hunt finished. The story the road remembers in your name.</p>
+      </div>
+      <ul class="numbers" aria-label="In numbers">
+        <li><b>350+</b><span>words to forge with</span></li>
+        <li><b>8</b><span>kinds of word</span></li>
+        <li><b>1</b><span>shared world, new every Monday</span></li>
+      </ul>
+    </section>
+
+    <section id="features" aria-labelledby="features-h">
+      <h2 id="features-h">Features</h2>
+      <dl class="feats">
+        <dt>Forge-your-own abilities</dt><dd>More than 350 words and not one recipe. Only a budget. If you can afford the sentence, it's yours to swing.</dd>
+        <dt>The road remembers the fallen</dt><dd>Smiths who fell before you haunt the road where they fell, and every ghost is a fight. Beat one and a cairn marks the spot. Whatever killed you last comes back for a rematch, once. No realtime connection, ever.</dd>
+        <dt>A road with an end</dt><dd>The road does not go on forever. It ends somewhere far from Kilndeep, and what waits near the end is yours to find out.</dd>
+        <dt>Named hunts</dt><dd>Rumors on the road speak of terrors with names of their own. Follow the rumors, find the Named, and bring them down.</dd>
+        <dt>Every road pays</dt><dd>Win or fall, you come home with gold. Spend it between roads on a better forge and better gear, and set out better prepared next time.</dd>
+        <dt>Fights you can read</dt><dd>No enemy hides its hand. Every ability it has is there to read before the fight begins, so a loss is a lesson and a win is yours.</dd>
+        <dt>A collection worth chasing</dt><dd>More than 350 words to find, and rumors that point you to the ones you are missing. Filling the wall takes weeks, maybe months.</dd>
+        <dt>Streamer-friendly settings</dt><dd>Turn off damage numbers, hide player names and reduce motion. Photosensitivity safeguards are built in throughout.</dd>
+      </dl>
+    </section>
+
+    <section id="trailers" aria-labelledby="trailers-h">
+      <h2 id="trailers-h">Trailers</h2>
+      <ul class="tiles">
+        <li class="tile"><a class="pic" href="../assets/trailer-720p.mp4"><img src="../assets/trailer-poster.jpg" width="1280" height="720" alt="Kilndeep cinematic trailer" loading="lazy"></a><b>Cinematic trailer</b><span><a href="../assets/trailer-720p.mp4" download="kilndeep-cinematic-trailer-720p.mp4">Download MP4, 720p</a> · 21.3 MB</span></li>
+        <li class="tile"><a class="pic" href="../assets/grudge-720p.mp4"><img src="../assets/grudge-poster.jpg" width="1280" height="720" alt="Kilndeep teaser, The Grudge" loading="lazy"></a><b>The Grudge</b><span><a href="../assets/grudge-720p.mp4" download="kilndeep-teaser-the-grudge-720p.mp4">Download MP4, 720p</a> · 13.9 MB</span></li>
+        <li class="tile"><a class="pic" href="../assets/bite-720p.mp4"><img src="../assets/bite-poster.jpg" width="1280" height="720" alt="Kilndeep teaser, The Second Bite" loading="lazy"></a><b>The Second Bite</b><span><a href="../assets/bite-720p.mp4" download="kilndeep-teaser-the-second-bite-720p.mp4">Download MP4, 720p</a> · 12.3 MB</span></li>
+      </ul>
+    </section>
+
+    <section id="screenshots" aria-labelledby="shots-h">
+      <h2 id="shots-h">Screenshots</h2>
+      <ul class="tiles">
+        <li class="tile"><a class="pic" href="../assets/shot-1.jpg"><img src="../assets/shot-1-thumb.jpg" width="640" height="360" alt="The workbench, where an ability is forged from words in columns of effects, modifiers, targeting, triggers, conditions and costs." loading="lazy"></a><b>The workbench</b><span><a href="../assets/shot-1.jpg">Open at full size</a></span></li>
+        <li class="tile"><a class="pic" href="../assets/shot-2.jpg"><img src="../assets/shot-2-thumb.jpg" width="640" height="360" alt="A boss enters the fight under a banner that names him The Furnace King." loading="lazy"></a><b>The Furnace King enters</b><span><a href="../assets/shot-2.jpg">Open at full size</a></span></li>
+        <li class="tile"><a class="pic" href="../assets/shot-3.jpg"><img src="../assets/shot-3-thumb.jpg" width="640" height="360" alt="The road map at the first stone, with paths branching out of Kilndeep across the land." loading="lazy"></a><b>The road out of Kilndeep</b><span><a href="../assets/shot-3.jpg">Open at full size</a></span></li>
+        <li class="tile"><a class="pic" href="../assets/shot-4.jpg"><img src="../assets/shot-4-thumb.jpg" width="640" height="360" alt="A fight against a rival smith, with a panel listing each of the rival's abilities." loading="lazy"></a><b>A rival's abilities, read before the fight</b><span><a href="../assets/shot-4.jpg">Open at full size</a></span></li>
+        <li class="tile"><a class="pic" href="../assets/shot-5.jpg"><img src="../assets/shot-5-thumb.jpg" width="640" height="360" alt="The weekly board of The Forging, ranking smiths by the stone they reached." loading="lazy"></a><b>The weekly leaderboard</b><span><a href="../assets/shot-5.jpg">Open at full size</a></span></li>
+      </ul>
+      <p class="get"><a class="btn" href="../assets/press/kilndeep-screenshots.zip" download>Download all five as PNG</a><span class="size">ZIP, 15 MB</span></p>
+    </section>
+
+    <section id="art" aria-labelledby="art-h">
+      <h2 id="art-h">Logo and key art</h2>
+      <ul class="tiles">
+        <li class="tile fit"><a class="pic" href="../assets/press/kilndeep-logo.png"><img src="../assets/logo.png" width="1280" height="263" alt="The Kilndeep wordmark in gold on a dark panel." loading="lazy"></a><b>Logo, transparent PNG</b><span>1280 x 263</span></li>
+        <li class="tile"><a class="pic" href="../assets/press/kilndeep-key-art-3840x1240.png"><img src="../assets/hero-1200.jpg" width="1200" height="388" alt="A lone smith stands in a lit doorway cut into a dark cliff, smoke rising above it." loading="lazy"></a><b>Key art</b><span>3840 x 1240</span></li>
+        <li class="tile"><a class="pic" href="../assets/press/kilndeep-capsule-1232x706.png"><img src="../assets/share.jpg" width="1232" height="706" alt="The Kilndeep wordmark over the smith in the lit doorway." loading="lazy"></a><b>Capsule art, wide</b><span>1232 x 706</span></li>
+        <li class="tile tall"><a class="pic" href="../assets/press/kilndeep-capsule-600x900.png"><img src="../assets/press/capsule-tall-thumb.jpg" width="400" height="600" alt="The Kilndeep wordmark over the smith in the lit doorway, in a tall frame." loading="lazy"></a><b>Capsule art, tall</b><span>600 x 900</span></li>
+        <li class="tile fit"><a class="pic" href="../assets/press/kilndeep-icon-256.png"><img src="../assets/icon.png" width="256" height="256" alt="The Kilndeep icon." loading="lazy"></a><b>Icon</b><span>256 x 256</span></li>
+      </ul>
+      <p class="get"><a class="btn" href="../assets/press/kilndeep-logo-and-art.zip" download>Download the logo and art</a><span class="size">ZIP, 7 MB</span></p>
+    </section>
+
+    <section id="studio" aria-labelledby="studio-h">
+      <h2 id="studio-h">The studio</h2>
+      <div class="prose">
+        <p>Otter Paw Press makes Kilndeep and That Time I Found A Box.</p>
+        <p><a href="https://store.steampowered.com/dev/otterpawpress">Otter Paw Press on Steam</a></p>
+      </div>
+    </section>
+
+    <section id="contact" aria-labelledby="contact-h">
+      <h2 id="contact-h">Contact</h2>
+      <div class="prose">
+        <p>For questions and interviews, write to <a href="mailto:otterpawpress@gmail.com">otterpawpress@gmail.com</a>.</p>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <ul>
+      <li><a href="../">Kilndeep</a></li>
+      <li><a href="../privacy/">Privacy Policy</a></li>
+      <li><a href="https://store.steampowered.com/dev/otterpawpress">Otter Paw Press on Steam</a></li>
+    </ul>
+    <p>Kilndeep is made by <a href="../../">Otter Paw Press</a>.</p>
+    <p class="legal">©2026 Valve Corporation. Steam and the Steam logo are trademarks and/or registered trademarks of Valve Corporation in the U.S. and/or other countries.</p>
+  </div>
+</footer>
+
+</body>
+</html>
