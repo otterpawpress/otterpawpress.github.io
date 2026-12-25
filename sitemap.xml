@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://otterpawpress.github.io/</loc>
+  </url>
+  <url>
+    <loc>https://otterpawpress.github.io/kilndeep/privacy/</loc>
+  </url>
+  <url>
+    <loc>https://otterpawpress.github.io/kilndeep/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://otterpawpress.github.io/kilndeep/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://otterpawpress.github.io/kilndeep/zh/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://otterpawpress.github.io/kilndeep/"/>
+  </url>
+  <url>
+    <loc>https://otterpawpress.github.io/kilndeep/zh/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://otterpawpress.github.io/kilndeep/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://otterpawpress.github.io/kilndeep/zh/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://otterpawpress.github.io/kilndeep/"/>
+  </url>
+</urlset>
