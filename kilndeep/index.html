@@ -100,9 +100,9 @@ section{padding:clamp(2.75rem,7vw,5.5rem) 0 0}
 .lede{max-width:31rem;margin:1.1rem 0 0}
 .cta{display:flex;flex-wrap:wrap;align-items:center;gap:.9rem 1.4rem;margin:1.6rem 0 0}
 /* The Steam logo follows Valve's brand guidelines: their own artwork, white on dark, standing alone with clear
-   space round it, never inside the button, and 50 px tall (their on-screen minimum). */
-.steam{display:inline-block;margin:0 .6rem;line-height:0;opacity:.9;transition:opacity .2s}
-.steam:hover{opacity:1}
+   space round it, never inside the button, 50 px tall (their on-screen minimum), and drawn as it is:
+   no fade, no tint, no hover change. */
+.steam{display:inline-block;margin:0 .6rem;line-height:0}
 .steam img{height:50px;width:auto}
 .quiet{color:var(--ink);text-underline-offset:.25em}
 .quiet:hover{color:var(--gold)}
@@ -195,8 +195,8 @@ section{padding:clamp(2.75rem,7vw,5.5rem) 0 0}
 @media (min-width:44rem){.features{grid-template-columns:1fr 1fr}}
 .card{position:relative;padding:1.4rem 1.5rem 1.5rem;border:1px solid var(--rule);background:radial-gradient(20rem circle at var(--mx,50%) var(--my,-60%),rgba(240,178,74,.13),transparent 62%),var(--bg-raised);transition:border-color .3s,transform .3s var(--ease)}
 .card:hover{border-color:rgba(240,178,74,.55);transform:translateY(-3px)}
-.card .n{display:block;font-family:"Kilndeep Display",sans-serif;font-size:.85rem;letter-spacing:.18em;color:var(--stone)}
-.card dt{margin-top:.35rem;font-weight:600;color:var(--gold)}
+.card .n{display:block;margin-bottom:.35rem;font-family:"Kilndeep Display",sans-serif;font-size:.85rem;font-weight:400;letter-spacing:.18em;color:var(--stone)}
+.card dt{font-weight:600;color:var(--gold)}
 .card dd{margin:.35rem 0 0}
 
 /* The ten smiths walk past as you scroll. */
@@ -343,14 +343,14 @@ footer .legal{margin-top:.9rem;font-size:.8rem;color:var(--stone)}
   <div class="wrap">
     <figure class="band" data-reveal><img src="assets/header-features.jpg" width="1560" height="400" alt="A hammer rests against a cracked anvil with a seam of gold in it." loading="lazy"><h2>Features</h2></figure>
     <dl class="features" data-reveal>
-      <div class="card rise" style="--i:0"><span class="n" aria-hidden="true">01</span><dt>Forge-your-own abilities</dt><dd>More than 350 words and not one recipe. Only a budget. If you can afford the sentence, it's yours to swing.</dd></div>
-      <div class="card rise" style="--i:1"><span class="n" aria-hidden="true">02</span><dt>The road remembers the fallen</dt><dd>Smiths who fell before you haunt the road where they fell, and every ghost is a fight. Beat one and a cairn marks the spot. Whatever killed you last comes back for a rematch, once. No realtime connection, ever.</dd></div>
-      <div class="card rise" style="--i:2"><span class="n" aria-hidden="true">03</span><dt>A road with an end</dt><dd>The road does not go on forever. It ends somewhere far from Kilndeep, and what waits near the end is yours to find out.</dd></div>
-      <div class="card rise" style="--i:3"><span class="n" aria-hidden="true">04</span><dt>Named hunts</dt><dd>Rumors on the road speak of terrors with names of their own. Follow the rumors, find the Named, and bring them down.</dd></div>
-      <div class="card rise" style="--i:4"><span class="n" aria-hidden="true">05</span><dt>Every road pays</dt><dd>Win or fall, you come home with gold. Spend it between roads on a better forge and better gear, and set out better prepared next time.</dd></div>
-      <div class="card rise" style="--i:5"><span class="n" aria-hidden="true">06</span><dt>Fights you can read</dt><dd>No enemy hides its hand. Every ability it has is there to read before the fight begins, so a loss is a lesson and a win is yours.</dd></div>
-      <div class="card rise" style="--i:6"><span class="n" aria-hidden="true">07</span><dt>A collection worth chasing</dt><dd>More than 350 words to find, and rumors that point you to the ones you are missing. Filling the wall takes weeks, maybe months.</dd></div>
-      <div class="card rise" style="--i:7"><span class="n" aria-hidden="true">08</span><dt>Streamer-friendly settings</dt><dd>Turn off damage numbers, hide player names and reduce motion. Photosensitivity safeguards are built in throughout.</dd></div>
+      <div class="card rise" style="--i:0"><dt><span class="n" aria-hidden="true">01</span>Forge-your-own abilities</dt><dd>More than 350 words and not one recipe. Only a budget. If you can afford the sentence, it's yours to swing.</dd></div>
+      <div class="card rise" style="--i:1"><dt><span class="n" aria-hidden="true">02</span>The road remembers the fallen</dt><dd>Smiths who fell before you haunt the road where they fell, and every ghost is a fight. Beat one and a cairn marks the spot. Whatever killed you last comes back for a rematch, once. No realtime connection, ever.</dd></div>
+      <div class="card rise" style="--i:2"><dt><span class="n" aria-hidden="true">03</span>A road with an end</dt><dd>The road does not go on forever. It ends somewhere far from Kilndeep, and what waits near the end is yours to find out.</dd></div>
+      <div class="card rise" style="--i:3"><dt><span class="n" aria-hidden="true">04</span>Named hunts</dt><dd>Rumors on the road speak of terrors with names of their own. Follow the rumors, find the Named, and bring them down.</dd></div>
+      <div class="card rise" style="--i:4"><dt><span class="n" aria-hidden="true">05</span>Every road pays</dt><dd>Win or fall, you come home with gold. Spend it between roads on a better forge and better gear, and set out better prepared next time.</dd></div>
+      <div class="card rise" style="--i:5"><dt><span class="n" aria-hidden="true">06</span>Fights you can read</dt><dd>No enemy hides its hand. Every ability it has is there to read before the fight begins, so a loss is a lesson and a win is yours.</dd></div>
+      <div class="card rise" style="--i:6"><dt><span class="n" aria-hidden="true">07</span>A collection worth chasing</dt><dd>More than 350 words to find, and rumors that point you to the ones you are missing. Finding them all takes weeks, maybe months.</dd></div>
+      <div class="card rise" style="--i:7"><dt><span class="n" aria-hidden="true">08</span>Streamer-friendly settings</dt><dd>Turn off damage numbers, hide player names and reduce motion. Photosensitivity safeguards are built in throughout.</dd></div>
     </dl>
   </div>
 </section>

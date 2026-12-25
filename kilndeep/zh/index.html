@@ -100,9 +100,9 @@ section{padding:clamp(2.75rem,7vw,5.5rem) 0 0}
 .lede{max-width:31rem;margin:1.1rem 0 0}
 .cta{display:flex;flex-wrap:wrap;align-items:center;gap:.9rem 1.4rem;margin:1.6rem 0 0}
 /* The Steam logo follows Valve's brand guidelines: their own artwork, white on dark, standing alone with clear
-   space round it, never inside the button, and 50 px tall (their on-screen minimum). */
-.steam{display:inline-block;margin:0 .6rem;line-height:0;opacity:.9;transition:opacity .2s}
-.steam:hover{opacity:1}
+   space round it, never inside the button, 50 px tall (their on-screen minimum), and drawn as it is:
+   no fade, no tint, no hover change. */
+.steam{display:inline-block;margin:0 .6rem;line-height:0}
 .steam img{height:50px;width:auto}
 .quiet{color:var(--ink);text-underline-offset:.25em}
 .quiet:hover{color:var(--gold)}
@@ -195,8 +195,8 @@ section{padding:clamp(2.75rem,7vw,5.5rem) 0 0}
 @media (min-width:44rem){.features{grid-template-columns:1fr 1fr}}
 .card{position:relative;padding:1.4rem 1.5rem 1.5rem;border:1px solid var(--rule);background:radial-gradient(20rem circle at var(--mx,50%) var(--my,-60%),rgba(240,178,74,.13),transparent 62%),var(--bg-raised);transition:border-color .3s,transform .3s var(--ease)}
 .card:hover{border-color:rgba(240,178,74,.55);transform:translateY(-3px)}
-.card .n{display:block;font-family:"Kilndeep Display",sans-serif;font-size:.85rem;letter-spacing:.18em;color:var(--stone)}
-.card dt{margin-top:.35rem;font-weight:600;color:var(--gold)}
+.card .n{display:block;margin-bottom:.35rem;font-family:"Kilndeep Display",sans-serif;font-size:.85rem;font-weight:400;letter-spacing:.18em;color:var(--stone)}
+.card dt{font-weight:600;color:var(--gold)}
 .card dd{margin:.35rem 0 0}
 
 /* The ten smiths walk past as you scroll. */
@@ -343,14 +343,14 @@ footer .legal{margin-top:.9rem;font-size:.8rem;color:var(--stone)}
   <div class="wrap">
     <figure class="band" data-reveal><img src="../assets/header-features.jpg" width="1560" height="400" alt="一把锤子靠在一块开裂的铁砧上，裂缝里有一道金线。" loading="lazy"><h2>特色</h2></figure>
     <dl class="features" data-reveal>
-      <div class="card rise" style="--i:0"><span class="n" aria-hidden="true">01</span><dt>亲手锻造的技能</dt><dd>350 多个词，一个配方都没有，只有预算。只要你付得起这句话，它就任你挥舞。</dd></div>
-      <div class="card rise" style="--i:1"><span class="n" aria-hidden="true">02</span><dt>路记得倒下的人</dt><dd>在你之前倒下的锻匠徘徊在他们倒下的路上，每个幽魂都是一场战斗。击败一个，就有一座石冢立在那里。上次杀死你的东西会回来再战一场，只此一次。永远不需要实时联机。</dd></div>
-      <div class="card rise" style="--i:2"><span class="n" aria-hidden="true">03</span><dt>一条有尽头的路</dt><dd>这条路不会永远延伸下去。它在远离 Kilndeep 的某处终结，而尽头附近等着什么，要你自己去发现。</dd></div>
-      <div class="card rise" style="--i:3"><span class="n" aria-hidden="true">04</span><dt>猎杀具名者</dt><dd>路上的传闻说起一些有自己名号的可怖之物。循着传闻，找到具名者，把它们击倒。</dd></div>
-      <div class="card rise" style="--i:4"><span class="n" aria-hidden="true">05</span><dt>每条路都有回报</dt><dd>无论胜败，你都会带着金币回家。在两次上路之间，把它花在更好的锻炉和更好的装备上，下次出发时准备得更充分。</dd></div>
-      <div class="card rise" style="--i:5"><span class="n" aria-hidden="true">06</span><dt>读得懂的战斗</dt><dd>没有敌人藏着底牌。它的每个技能在开战前都摆在那里供你阅读，所以输了是一课，赢了是你自己的本事。</dd></div>
-      <div class="card rise" style="--i:6"><span class="n" aria-hidden="true">07</span><dt>值得追逐的收藏</dt><dd>350 多个词等你去找，传闻会指引你找到缺的那些。填满整面墙要花上几周，也许几个月。</dd></div>
-      <div class="card rise" style="--i:7"><span class="n" aria-hidden="true">08</span><dt>适合直播的设置</dt><dd>可以关闭伤害数字、隐藏玩家名字并减弱动态效果。全程内置光敏防护措施。</dd></div>
+      <div class="card rise" style="--i:0"><dt><span class="n" aria-hidden="true">01</span>亲手锻造的技能</dt><dd>350 多个词，一个配方都没有，只有预算。只要你付得起这句话，它就任你挥舞。</dd></div>
+      <div class="card rise" style="--i:1"><dt><span class="n" aria-hidden="true">02</span>路记得倒下的人</dt><dd>在你之前倒下的锻匠徘徊在他们倒下的路上，每个幽魂都是一场战斗。击败一个，就有一座石冢立在那里。上次杀死你的东西会回来再战一场，只此一次。永远不需要实时联机。</dd></div>
+      <div class="card rise" style="--i:2"><dt><span class="n" aria-hidden="true">03</span>一条有尽头的路</dt><dd>这条路不会永远延伸下去。它在远离 Kilndeep 的某处终结，而尽头附近等着什么，要你自己去发现。</dd></div>
+      <div class="card rise" style="--i:3"><dt><span class="n" aria-hidden="true">04</span>猎杀具名者</dt><dd>路上的传闻说起一些有自己名号的可怖之物。循着传闻，找到具名者，把它们击倒。</dd></div>
+      <div class="card rise" style="--i:4"><dt><span class="n" aria-hidden="true">05</span>每条路都有回报</dt><dd>无论胜败，你都会带着金币回家。在两次上路之间，把它花在更好的锻炉和更好的装备上，下次出发时准备得更充分。</dd></div>
+      <div class="card rise" style="--i:5"><dt><span class="n" aria-hidden="true">06</span>读得懂的战斗</dt><dd>没有敌人藏着底牌。它的每个技能在开战前都摆在那里供你阅读，所以输了是一课，赢了是你自己的本事。</dd></div>
+      <div class="card rise" style="--i:6"><dt><span class="n" aria-hidden="true">07</span>值得追逐的收藏</dt><dd>350 多个词等你去找，传闻会指引你找到缺的那些。全部找齐要花上几周，也许几个月。</dd></div>
+      <div class="card rise" style="--i:7"><dt><span class="n" aria-hidden="true">08</span>适合直播的设置</dt><dd>可以关闭伤害数字、隐藏玩家名字并减弱动态效果。全程内置光敏防护措施。</dd></div>
     </dl>
   </div>
 </section>
